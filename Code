@@ -1,0 +1,118 @@
+public interface Info {
+ void info();
+}
+public class User {
+ private String handle;
+ private int total_weeks;
+ private int contest;
+ public User(int total_weeks, int contest) {
+ this.total_weeks = total_weeks;
+ this.contest = contest;
+ }
+ public int getTotal_weeks() {
+ return total_weeks;
+ }
+ public void setTotal_weeks(int total_weeks) {
+ this.total_weeks = total_weeks;
+ }
+ public int getContest() {
+ return contest;
+ }
+ public void setContest(int contest) {
+ this.contest = contest;
+ }
+ public int totalContst()
+ {
+ return getTotal_weeks()*3;
+ }
+ public double percentage()
+ {
+ return (contest*100.0)/totalContst();
+ }
+ public String quote()
+ {
+ if(percentage()>=80.0)
+ return "You are an active coder!";
+ else if(percentage()>=60.0 && percentage()<80.0)
+ return "You are a decent coder!";
+ else if(percentage()>=40.0 && percentage()<60.0)
+ return "You are a lazy coder!";
+ else
+ return "You are an inactive coder!";
+ }
+}
+public class RatingCalc extends User implements Info{
+ private String handle;
+ private int rating;
+ public RatingCalc(int total_weeks, int contest, String handle, int rating) {
+ super(total_weeks, contest);
+ this.handle = handle;
+ this.rating = rating;
+ }
+ public String getHandle() {
+ return handle;
+ }
+ public void setHandle(String handle) {
+ this.handle = handle;
+ }
+ public int getRating() {
+ return rating;
+ }
+ public void setRating(int rating) {
+ this.rating = rating;
+ }
+ public String Rank()
+ {
+ if(rating<1200)
+ return "Newbie!";
+ else if(rating<1400)
+ return "Pupil!";
+ else if(rating<1600)
+ return "Specialist!";
+ else if(rating<1900)
+ return "Expert!";
+ else if(rating<2100)
+ return "Candidate Master!";
+ else if(rating<2300)
+ return "Master!";
+ else if(rating<2400)
+ return "International Master!";
+ else if(rating<2600)
+ return "Grandmaster!";
+ else if(rating<3000)
+ return "International Grandmaster!";
+ else
+ return "Legendary Grandmaster!";
+ }
+ @Override
+ public void info() {
+ if(totalContst()>=getContest()) {
+ System.out.println("Handle: " + getHandle());
+ System.out.println("Rank: " + Rank());
+ System.out.printf("Contest Participation rate: %.2f%%\n", percentage());
+ System.out.println(quote());
+ }
+ else
+ System.out.println("Invalid Input!");
+ }
+}
+import java.util.Scanner;
+public class Main {
+ public static void main(String[] args) {
+ Scanner sc= new Scanner(System.in);
+ String Handle;
+ System.out.print("Enter Codeforce Handle: ");
+ Handle= sc.nextLine();
+ int rating;
+ System.out.print("Enter Codeforce rating: ");
+ rating= sc.nextInt();
+ int cp;
+ System.out.print("Total rated contests: ");
+ cp=sc.nextInt();
+ int wk;
+ System.out.print("Total Weeks: ");
+ wk= sc.nextInt();
+ RatingCalc user1 = new RatingCalc(wk,cp,Handle,rating);
+ user1.info();
+ }
+}
